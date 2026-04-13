@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThinkAi - AI Chat Assistant</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div id="app">
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active">
+      <div class="hero-container">
+        <div class="hero-title">Think Smarter with ThinkAi</div>
+        <div class="hero-subtitle">Offline AI + Live Web Search (phi3 + DuckDuckGo)</div>
+        <button id="btn-launch" class="btn-primary" onclick="navigateToLogin()">
+          <i class="fas fa-rocket"></i> Launch App
+        </button>
+      </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="page">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <i class="fas fa-brain"></i>
+            <h1>Login to ThinkAi</h1>
+          </div>
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-username">
+                <i class="fas fa-user"></i> Username
+              </label>
+              <input type="text" id="login-username" name="username" required 
+                     placeholder="Enter your username" autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label for="login-password">
+                <i class="fas fa-lock"></i> Password
+              </label>
+              <input type="password" id="login-password" name="password" required 
+                     placeholder="Enter your password" autocomplete="current-password">
+            </div>
+            <div id="login-error" class="error-message"></div>
+            <button type="submit" class="btn-primary btn-full">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+          </form>
+          <div class="auth-footer">
+            <p>Don't have an account? 
+              <a href="#" id="go-to-signup">Sign Up</a>
+            </p>
+            <a href="#" id="back-to-home-login" class="back-link">
+              <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div id="signup-page" class="page">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <i class="fas fa-user-plus"></i>
+            <h1>Create Account</h1>
+          </div>
+          <form id="signup-form">
+            <div class="form-group">
+              <label for="signup-username">
+                <i class="fas fa-user"></i> Username
+              </label>
+              <input type="text" id="signup-username" name="username" required 
+                     placeholder="Choose a username" autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label for="signup-password">
+                <i class="fas fa-lock"></i> Password
+              </label>
+              <input type="password" id="signup-password" name="password" required 
+                     placeholder="Choose a password" autocomplete="new-password">
+            </div>
+            <div id="signup-error" class="error-message"></div>
+            <div id="signup-success" class="success-message"></div>
+            <button type="submit" class="btn-primary btn-full">
+              <i class="fas fa-user-plus"></i> Create Account
+            </button>
+          </form>
+          <div class="auth-footer">
+            <p>Already have an account? 
+              <a href="#" id="go-to-login">Login</a>
+            </p>
+            <a href="#" id="back-to-home-signup" class="back-link">
+              <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP PAGE (Chat Interface) -->
+    <div id="app-page" class="page">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <h2><i class="fas fa-brain"></i> ThinkAi Panel</h2>
+        </div>
+        <div class="sidebar-user">
+          <i class="fas fa-user-circle"></i>
+          <span id="sidebar-username">User</span>
+        </div>
+        <div class="sidebar-actions">
+          <button id="btn-logout" class="btn-secondary">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+          <button id="btn-new-chat" class="btn-primary btn-full">
+            <i class="fas fa-plus"></i> New Chat
+          </button>
+        </div>
+        <div class="sidebar-search">
+          <input type="text" id="chat-search" placeholder="Search Chat...">
+        </div>
+        <div class="sidebar-history">
+          <h3><i class="fas fa-history"></i> History</h3>
+          <div id="history-list">
+            <!-- Chat history will be loaded here -->
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button id="btn-back-home" class="btn-text">
+            <i class="fas fa-arrow-left"></i> Back to Home
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <main class="chat-main">
+        <header class="chat-header">
+          <div class="mode-selector">
+            <button class="mode-btn active" data-mode="study">🧑‍🏫 Study</button>
+            <button class="mode-btn" data-mode="coding">💻 Coding</button>
+            <button class="mode-btn" data-mode="interview">🎯 Interview</button>
+            <button class="mode-btn" data-mode="fun">😂 Fun</button>
+          </div>
+          <h1><i class="fas fa-comments"></i> AI Workspace</h1>
+          <p class="header-subtitle">Optimized for 8GB RAM | Hybrid Mode</p>
+        </header>
+        
+        <div id="chat-messages" class="chat-messages">
+          <!-- Chat messages will be rendered here -->
+          <div class="welcome-message">
+            <i class="fas fa-robot"></i>
+            <h2>Welcome to ThinkAi!</h2>
+            <p>Start a conversation with AI. I can help you with:</p>
+            <ul>
+              <li>Answering questions</li>
+              <li>Writing and explaining code</li>
+              <li>Searching the web for latest info</li>
+              <li>Brainstorming ideas</li>
+            </ul>
+            <p class="typing-hint">Type a message below to get started...</p>
+          </div>
+        </div>
+
+        <div class="chat-input-container">
+          <form id="chat-form" class="chat-input-wrapper">
+            <input type="text" id="chat-input" placeholder="Ask anything..." autocomplete="off">
+
+            <!-- 🎤 MIC BUTTON -->
+            <button type="button" id="mic-btn">
+              <i class="fas fa-microphone"></i>
+            </button>
+
+            <button type="submit" id="btn-send">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Thinking...</p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function navigateToLogin() {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById('login-page').classList.add('active');
+    }
+  </script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
